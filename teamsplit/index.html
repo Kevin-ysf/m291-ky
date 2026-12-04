@@ -47,8 +47,13 @@
         <button type="button" id="tout-decocher" class="lien-action" hidden>Tout décocher</button>
       </div>
 
-      <ul id="liste" class="liste" aria-label="Joueurs" aria-busy="true"></ul>
-      <p id="message-liste" class="message-liste" role="status">Chargement des joueurs…</p>
+      <ul id="liste" class="liste" aria-label="Joueurs" aria-busy="true">
+        <li class="squelette" aria-hidden="true"></li>
+        <li class="squelette" aria-hidden="true"></li>
+        <li class="squelette" aria-hidden="true"></li>
+        <li class="squelette" aria-hidden="true"></li>
+      </ul>
+      <p id="message-liste" class="message-liste sr-only" role="status">Chargement des joueurs…</p>
 
       <button type="button" id="ouvrir-ajout" class="btn btn-secondaire btn-ajout">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
