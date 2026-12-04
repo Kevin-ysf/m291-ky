@@ -18,6 +18,21 @@ js/app.js         chargement, filtre, recherche, sélection, répartition, parta
 ## Les données (data.json)
 Chaque joueur a 8 champs typés : `id` (nombre), `prenom`, `sport`, `poste`, `commune` (textes), `niveau` (nombre de 1 à 5), `estRegulier` (booléen) et `tags` (tableau de textes). Les communes sont en Suisse romande. L’app utilise `prenom`, `sport`, `poste` et `niveau` ; `commune`, `estRegulier` et `tags` sont prêts pour un futur filtre.
 
+## Les 4 états de la liste (e3-3)
+| État | Ce qu’on voit | Comment le tester |
+|---|---|---|
+| Chargement | 4 rectangles gris qui pulsent (skeleton) ; un lecteur d’écran entend « Chargement des joueurs… » | DevTools › Network › Slow 3G |
+| Succès | les cartes des joueurs, en fondu | normal |
+| Vide | « Aucun joueur pour le moment. Ajoute le premier avec le bouton ci-dessous. » | remplacer `data.json` par `[]` |
+| Erreur | « ⚠ Impossible de charger les joueurs… » avec le conseil pour réparer, sans planter l’app | renommer le chemin du `fetch` |
+
+## Micro-interactions (e3-5)
+1. **Hover** : la carte se soulève de 4 px avec une ombre (« je suis cliquable »), le bouton principal fonce légèrement. Seulement sur les écrans avec souris.
+2. **Fondu des cartes** : la liste apparaît en 0,25 s après le `fetch` et à chaque filtre, au lieu de claquer.
+3. **Feedback** : le bouton s’enfonce au clic, la carte d’un joueur ajouté s’entoure de vert, le toast confirme (« Équipes copiées ! »).
+
+Toutes durent entre 0,15 et 0,3 s et n’animent que `transform`, `opacity`, la couleur ou l’ombre. Avec « Réduire les animations » activé dans le système, `prefers-reduced-motion` les coupe toutes.
+
 ## Ajouter un joueur (formulaire)
 Le bouton « Ajouter un joueur » ouvre un formulaire : prénom, sport, poste et niveau de 1 à 5.
 * **Validation** au moment d’envoyer, puis en direct pendant la correction. Erreurs écrites sous chaque champ (jamais d’`alert`), bordure rouge **et** texte avec ⚠, focus placé sur le premier champ à corriger.
