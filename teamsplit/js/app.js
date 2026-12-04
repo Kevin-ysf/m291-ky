@@ -8,6 +8,7 @@ const ATTENTE_RECHERCHE = 300;
 const CLE_STOCKAGE = 'teamsplit-joueurs-ajoutes';
 
 const etat = {
+  chargement: true,
   joueurs: [],
   sport: 'tous',
   recherche: '',
@@ -56,15 +57,24 @@ async function chargerJoueurs() {
     if (!reponse.ok) throw new Error('HTTP ' + reponse.status);
     const joueursJson = await reponse.json();
     etat.joueurs = joueursJson.concat(lireJoueursAjoutes());
+    etat.chargement = false;
     el.liste.setAttribute('aria-busy', 'false');
     afficherListe();
   } catch (erreur) {
     console.error(erreur);
+    etat.chargement = false;
     el.liste.setAttribute('aria-busy', 'false');
-    el.messageListe.textContent = 'Impossible de charger les joueurs. Ouvre le site avec un serveur local (par exemple Live Server).';
-    el.messageListe.classList.add('erreur');
-    el.messageListe.hidden = false;
+    el.liste.innerHTML = '';
+    afficherMessage('⚠ Impossible de charger les joueurs. Vérifie ta connexion, puis recharge la page. (Sur ton ordi : ouvre le site avec Live Server.)', true);
   }
+}
+
+// Message sous la liste : vide, aucun résultat ou erreur
+function afficherMessage(texte, estErreur) {
+  el.messageListe.textContent = texte;
+  el.messageListe.classList.remove('sr-only');
+  el.messageListe.classList.toggle('erreur', estErreur);
+  el.messageListe.hidden = false;
 }
 
 /* ---------- Joueurs ajoutés (gardés sur le téléphone) ---------- */
@@ -143,14 +153,16 @@ function carteHTML(joueur) {
 }
 
 function afficherListe() {
+  if (etat.chargement) return; // le skeleton reste affiché tant que fetch n'a pas répondu
+
   const filtres = joueursFiltres();
   el.liste.innerHTML = filtres.map(carteHTML).join('');
 
-  if (etat.joueurs.length && filtres.length === 0) {
-    el.messageListe.textContent = 'Aucun joueur ne correspond. Essaie un autre prénom.';
-    el.messageListe.classList.remove('erreur');
-    el.messageListe.hidden = false;
-  } else if (etat.joueurs.length) {
+  if (etat.joueurs.length === 0) {
+    afficherMessage('Aucun joueur pour le moment. Ajoute le premier avec le bouton ci-dessous.', false);
+  } else if (filtres.length === 0) {
+    afficherMessage('Aucun joueur ne correspond. Essaie un autre prénom.', false);
+  } else {
     el.messageListe.hidden = true;
   }
   majCompteur();
