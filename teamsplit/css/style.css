@@ -201,9 +201,28 @@ main {
   border-radius: var(--radius);
   background: var(--color-surface);
   text-align: left;
-  transition: background .15s, box-shadow .15s, transform .1s;
+  transition: background .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out;
+  animation: apparition .25s ease-out;
 }
 .carte:active { transform: scale(.985); }
+
+/* Micro-interaction 2 : les cartes apparaissent en fondu après le fetch et à chaque filtre */
+@keyframes apparition {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Skeleton : « ça charge, ce n’est pas cassé » */
+.squelette {
+  height: 68px;
+  border-radius: var(--radius);
+  background: var(--color-disabled);
+  animation: pulsation 1.2s ease-in-out infinite;
+}
+@keyframes pulsation {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
 
 /* Retour de la critique : avatar allégé pour que le prénom domine */
 .avatar {
@@ -282,7 +301,9 @@ main {
   font-weight: 900;
   letter-spacing: .02em;
   text-transform: uppercase;
+  transition: background-color .2s ease, transform .15s ease-out;
 }
+.btn:not(:disabled):active { transform: scale(.98); }
 .btn-principal { background: var(--color-accent); color: var(--color-text); }
 .btn-principal:disabled {
   background: var(--color-disabled);
@@ -458,7 +479,8 @@ main {
 }
 .erreur-champ::before { content: "⚠ "; }
 
-.carte.nouveau { animation: arrivee .6s ease-out; }
+/* Micro-interaction 3 : feedback quand un joueur vient d’être ajouté */
+.carte.nouveau { animation: arrivee .3s ease-out; }
 @keyframes arrivee {
   from { box-shadow: 0 0 0 4px var(--color-accent); }
   to { box-shadow: 0 0 0 0 transparent; }
@@ -502,10 +524,19 @@ main {
   .barre-double { max-width: 728px; margin: 0 auto; }
 }
 
+/* Micro-interaction 1 : la carte se soulève au survol (« je suis cliquable ») */
 @media (hover: hover) {
+  .puce { transition: background-color .2s ease; }
   .puce:not([aria-pressed="true"]):hover { background: var(--color-surface); }
-  .carte:not([aria-pressed="true"]):hover { background: var(--color-bg); }
-  .btn-principal:not(:disabled):hover { filter: brightness(.95); }
+  .carte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgb(14 15 18 / .12);
+  }
+  .carte[aria-pressed="true"]:hover {
+    box-shadow: inset 6px 0 0 var(--color-accent), 0 8px 16px rgb(14 15 18 / .12);
+  }
+  .btn-principal:not(:disabled):hover { background-color: #25C26D; }
+  .btn-secondaire:hover { background-color: var(--color-bg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
